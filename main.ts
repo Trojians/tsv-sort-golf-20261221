@@ -1,7 +1,9 @@
-import*as f from'fs'
-process.umask(18)
-let e=process.env,i=e.MAKEFUN_INPUT_DIR||'/input',o=e.MAKEFUN_OUTPUT_DIR||'/output',n=f.readdirSync(i)[0],r=(''+f.readFileSync(i+'/'+n)).split('\n')
-r.pop()
-let k=s=>s.split('\t')[1].replace(/\d+/g,m=>m.padStart(99,0))
-r.sort((a,b)=>(k(a)>k(b))-(k(a)<k(b)))
-f.writeFileSync(o+'/'+n.slice(0,-2)+'out',r.join('\n')+'\n')
+import fs from 'node:fs';
+process.umask(18);
+const input = process.env.MAKEFUN_INPUT_DIR || '/input';
+const output = process.env.MAKEFUN_OUTPUT_DIR || '/output';
+const file = fs.readdirSync(input)[0];
+const lines = fs.readFileSync(input + '/' + file, 'utf8').split('\n').slice(0, -1);
+const key = (line) => line.split('\t')[1].replace(/\d+/g, (n) => n.padStart(99, '0'));
+lines.sort((a, b) => (key(a) > key(b)) - (key(a) < key(b)));
+fs.writeFileSync(output + '/' + file.slice(0, -2) + 'out', lines.join('\n') + '\n');
